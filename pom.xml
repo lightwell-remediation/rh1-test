@@ -13,7 +13,7 @@
 
     <groupId>com.lightwell</groupId>
     <artifactId>rh1-test</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.0.7b6d583-SNAPSHOT</version>
     <name>rh1-test</name>
     <description>Hello World REST endpoint with Spring Boot and Apache CXF OAuth2</description>
 
@@ -35,7 +35,7 @@
         <dependency>
             <groupId>org.apache.cxf</groupId>
             <artifactId>cxf-rt-rs-security-oauth2</artifactId>
-            <version>4.2.2</version>
+            <version>4.2.2.rhlw-00008</version>
         </dependency>
         <!-- Spring Boot Test dependencies -->
         <dependency>
