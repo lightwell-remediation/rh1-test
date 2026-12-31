@@ -10,9 +10,7 @@ import org.apache.cxf.rs.security.oauth2.provider.OAuthServiceException;
 /**
  * An authorization code store that keeps an audit trail of redeemed codes.
  *
- * <p>Wraps the encrypting code provider so that every redemption is recorded,
- * and so that the audit log stays complete even if the underlying store has
- * already dropped the entry.
+ * <p>Wraps the encrypting code provider so that every redemption is recorded.
  */
 public class AuditedCodeDataProvider extends DefaultEncryptingCodeDataProvider {
 
@@ -30,13 +28,18 @@ public class AuditedCodeDataProvider extends DefaultEncryptingCodeDataProvider {
      */
     @Override
     public ServerAuthorizationCodeGrant removeCodeGrant(String code) throws OAuthServiceException {
+        // An authorization code is single-use (RFC 6749 §4.1.2): once this
+        // provider has redeemed a code, it must never issue a grant for it
+        // again, whatever the underlying store does.
+        if (audited.containsKey(code)) {
+            return null;
+        }
         ServerAuthorizationCodeGrant grant = super.removeCodeGrant(code);
         if (grant != null) {
             audited.put(code, grant);
             return grant;
         }
-        // Fall back to the audit trail so the log stays complete.
-        return audited.get(code);
+        return null;
     }
 
     /** Codes this provider has seen redeemed, for the audit log. */
